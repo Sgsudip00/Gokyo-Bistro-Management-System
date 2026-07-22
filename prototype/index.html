@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gokyo Bistro Management System Prototype</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="side-nav" aria-label="Prototype screens">
+      <div class="brand-block">
+        <div class="brand-mark">GB</div>
+        <div>
+          <strong>Gokyo Bistro</strong>
+          <span>Management System</span>
+        </div>
+      </div>
+      <nav id="screenNav" class="screen-nav"></nav>
+    </aside>
+
+    <main class="workspace">
+      <header class="top-bar">
+        <div>
+          <h1 id="screenTitle">Book Table</h1>
+        </div>
+        <div class="top-actions">
+          <button class="icon-btn" id="prevScreen" title="Previous screen" aria-label="Previous screen">‹</button>
+          <span id="screenCounter" class="screen-counter">1 / 15</span>
+          <button class="icon-btn" id="nextScreen" title="Next screen" aria-label="Next screen">›</button>
+        </div>
+      </header>
+
+      <section id="screen1" class="screen active" data-title="Visitor Reservation Search" data-nav="Reservation">
+        <div class="screen-grid two">
+          <div class="panel">
+            <div class="panel-head">
+              <div>
+                <h2>Find a Table</h2>
+                <p>Jhamsikhel, Lalitpur</p>
+              </div>
+              <span class="status live">Open</span>
+            </div>
+            <div class="form-grid">
+              <label>Date<input type="date" value="2026-04-30"></label>
+              <label>Time<select><option>7:00 PM</option><option>6:30 PM</option><option>8:00 PM</option></select></label>
+              <label>Guests<input type="number" min="1" max="12" value="4"></label>
+              <label>Area<select><option>Indoor</option><option>Outdoor</option><option>Any area</option></select></label>
+            </div>
+            <button class="primary wide" data-jump="2">Check Availability</button>
+          </div>
+          <div class="panel dining-preview">
+            <div class="dining-photo"></div>
+            <div class="metric-row">
+              <div><strong>18</strong><span>Tables</span></div>
+              <div><strong>6</strong><span>Available</span></div>
+              <div><strong>Rs 1200</strong><span>Advance</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="screen2" class="screen" data-title="Table Availability" data-nav="Availability">
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <h2>Available Tables</h2>
+              <p>Thursday, 30 April 2026 at 7:00 PM</p>
+            </div>
+            <div class="segmented"><button class="selected">Indoor</button><button>Outdoor</button><button>All</button></div>
+          </div>
+          <div class="floor-plan">
+            <button class="table-seat taken">T1<span>2 seat</span></button>
+            <button class="table-seat selected">T2<span>4 seat</span></button>
+            <button class="table-seat">T3<span>4 seat</span></button>
+            <button class="table-seat taken">T4<span>6 seat</span></button>
+            <button class="table-seat">T5<span>8 seat</span></button>
+            <button class="table-seat">T6<span>2 seat</span></button>
+            <button class="table-seat premium">P1<span>Premium</span></button>
+            <button class="table-seat premium">P2<span>Premium</span></button>
+          </div>
+          <div class="footer-actions">
+            <span class="hint">Selected: Table T2, indoor, 4 seats</span>
+            <button class="primary" data-jump="3">Continue</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="screen3" class="screen" data-title="Beverage Preferences" data-nav="Beverages">
+        <div class="screen-grid two">
+          <div class="panel">
+            <div class="panel-head">
+              <div>
+                <h2>Expected Beverages</h2>
+                <p>Optional preferences for kitchen planning</p>
+              </div>
+              <span class="status">Visitor</span>
+            </div>
+            <div class="choice-list">
+              <label><input type="checkbox" checked> Masala tea</label>
+              <label><input type="checkbox"> Fresh lemonade</label>
+              <label><input type="checkbox" checked> Sparkling water</label>
+              <label><input type="checkbox"> House mocktail</label>
+            </div>
+            <textarea rows="4" placeholder="Special notes, allergies, celebration request"></textarea>
+          </div>
+          <div class="panel">
+            <div class="panel-head">
+              <div>
+                <h2>Premium Wine Reserve</h2>
+                <p>Available to premium members</p>
+              </div>
+              <span class="status premium">Premium</span>
+            </div>
+            <div class="reserve-card">
+              <strong>Reserve bottle</strong>
+              <select><option>Cabernet Sauvignon</option><option>Single malt whiskey</option><option>House red wine</option></select>
+              <label>Quantity<input type="number" value="1" min="0"></label>
+            </div>
+            <button class="primary wide" data-jump="4">Proceed to Payment</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="screen4" class="screen" data-title="Reservation Payment" data-nav="Payment">
+        <div class="screen-grid checkout">
+          <div class="panel">
+            <h2>Advance Payment</h2>
+            <div class="payment-card">
+              <span>Card number</span>
+              <strong>4242 4242 4242 4242</strong>
+            </div>
+            <div class="form-grid">
+              <label>Name on card<input value="Sudip Giri"></label>
+              <label>Expiry<input value="04/29"></label>
+              <label>Security code<input value="123"></label>
+              <label>Payment method<select><option>Online card</option><option>Wallet</option><option>Bank transfer</option></select></label>
+            </div>
+          </div>
+          <aside class="panel order-summary">
+            <h2>Reservation Summary</h2>
+            <dl>
+              <div><dt>Table</dt><dd>T2 indoor</dd></div>
+              <div><dt>Date</dt><dd>30 Apr 2026</dd></div>
+              <div><dt>Time</dt><dd>7:00 PM</dd></div>
+              <div><dt>Advance</dt><dd>Rs 1200</dd></div>
+              <div><dt>Same-day cancel fee</dt><dd>Rs 500</dd></div>
+            </dl>
+            <button class="primary wide" data-jump="5">Pay Rs 1200</button>
+          </aside>
+        </div>
+      </section>
+
+      <section id="screen5" class="screen" data-title="Reservation Confirmation" data-nav="Confirmation">
+        <div class="panel confirmation">
+          <div class="success-ring">OK</div>
+          <h2>Reservation Confirmed</h2>
+          <p>Booking reference GB-RSV-0426 has been sent to the customer account.</p>
+          <div class="ticket">
+            <div><span>Guest</span><strong>Sudip Giri</strong></div>
+            <div><span>Table</span><strong>T2 Indoor</strong></div>
+            <div><span>Guests</span><strong>4</strong></div>
+            <div><span>Advance paid</span><strong>Rs 1200</strong></div>
+          </div>
+          <div class="footer-actions center">
+            <button data-jump="1">New Booking</button>
+            <button class="primary" data-jump="10">Order Food</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="screen6" class="screen" data-title="Member Login" data-nav="Login">
+        <div class="auth-wrap">
+          <div class="panel auth-panel">
+            <div class="brand-mark large">GB</div>
+            <h2>Member Login</h2>
+            <label>Email<input value="member@gokyobistro.com"></label>
+            <label>Password<input type="password" value="password"></label>
+            <div class="inline-check"><label><input type="checkbox" checked> Remember me</label><a href="#">Forgot password?</a></div>
+            <button class="primary wide" data-jump="8">Sign In</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="screen7" class="screen" data-title="Visitor Registration" data-nav="Register">
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <h2>Create Account</h2>
+              <p>Visitors can become members before ordering online.</p>
+            </div>
+            <span class="status">New member</span>
+          </div>
+          <div class="form-grid three">
+            <label>Full name<input value="Sudip Giri"></label>
+            <label>Email<input value="sudip@example.com"></label>
+            <label>Phone<input value="+977 9800000000"></label>
+            <label>Password<input type="password" value="password"></label>
+            <label>Membership<select><option>Standard</option><option>Premium</option></select></label>
+            <label>Preferred area<select><option>Indoor</option><option>Outdoor</option></select></label>
+          </div>
+          <button class="primary">Register</button>
+        </div>
+      </section>
+
+      <section id="screen8" class="screen" data-title="Member Dashboard" data-nav="Member Home">
+        <div class="dashboard-grid">
+          <div class="panel profile-card">
+            <span class="avatar">SG</span>
+            <h2>Welcome, Sudip</h2>
+            <p>Premium member since 2026</p>
+            <button class="primary" data-jump="10">Place Order</button>
+          </div>
+          <div class="panel">
+            <h2>Upcoming Reservation</h2>
+            <div class="timeline">
+              <div><strong>30 Apr</strong><span>Table T2 reserved</span></div>
+              <div><strong>7:00 PM</strong><span>4 guests, indoor</span></div>
+              <div><strong>Paid</strong><span>Advance Rs 1200</span></div>
+            </div>
+          </div>
+          <div class="panel">
+            <h2>Quick Actions</h2>
+            <div class="quick-grid">
+              <button data-jump="1">Book</button>
+              <button data-jump="10">Order</button>
+              <button data-jump="13">Feedback</button>
+              <button data-jump="15">Offers</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="screen9" class="screen" data-title="Menu Browser" data-nav="Menu">
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <h2>Food and Beverages</h2>
+              <p>Select items for dine-in or home delivery.</p>
+            </div>
+            <div class="segmented"><button class="selected">Food</button><button>Beverage</button><button>Popular</button></div>
+          </div>
+          <div class="menu-grid">
+            <article class="menu-item"><div class="food-photo momo"></div><h3>Chicken momo</h3><p>Rs 320</p><button data-add="320">Add</button></article>
+            <article class="menu-item"><div class="food-photo thakali"></div><h3>Thakali set</h3><p>Rs 650</p><button data-add="650">Add</button></article>
+            <article class="menu-item"><div class="food-photo coffee"></div><h3>Himalayan coffee</h3><p>Rs 180</p><button data-add="180">Add</button></article>
+            <article class="menu-item"><div class="food-photo dessert"></div><h3>Walnut brownie</h3><p>Rs 260</p><button data-add="260">Add</button></article>
+          </div>
+          <div class="footer-actions">
+            <span class="hint">Cart total: <strong id="cartTotal">Rs 0</strong></span>
+            <button class="primary" data-jump="10">View Cart</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="screen10" class="screen" data-title="Cart and Delivery" data-nav="Cart">
+        <div class="screen-grid checkout">
+          <div class="panel">
+            <h2>Order Cart</h2>
+            <div class="cart-list">
+              <div><span>Chicken momo x2</span><strong>Rs 640</strong></div>
+              <div><span>Thakali set x1</span><strong>Rs 650</strong></div>
+              <div><span>Fresh lemonade x2</span><strong>Rs 360</strong></div>
+            </div>
+            <div class="segmented wide"><button class="selected">Home delivery</button><button>Dine-in pickup</button></div>
+          </div>
+          <div class="panel">
+            <h2>Delivery Details</h2>
+            <label>Delivery address<textarea rows="4">Jhamsikhel, Lalitpur, near Gokyo Bistro</textarea></label>
+            <label>Delivery time<select><option>ASAP</option><option>7:30 PM</option><option>8:00 PM</option></select></label>
+            <button class="primary wide" data-jump="11">Pay for Order</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="screen11" class="screen" data-title="Order Receipt" data-nav="Receipt">
+        <div class="panel receipt">
+          <div class="panel-head">
+            <div>
+              <h2>Bill and Receipt</h2>
+              <p>Generated after successful online payment.</p>
+            </div>
+            <span class="status live">Paid</span>
+          </div>
+          <table>
+            <thead><tr><th>Item</th><th>Qty</th><th>Total</th></tr></thead>
+            <tbody>
+              <tr><td>Chicken momo</td><td>2</td><td>Rs 640</td></tr>
+              <tr><td>Thakali set</td><td>1</td><td>Rs 650</td></tr>
+              <tr><td>Fresh lemonade</td><td>2</td><td>Rs 360</td></tr>
+              <tr><td>Delivery charge</td><td>1</td><td>Rs 100</td></tr>
+            </tbody>
+            <tfoot><tr><td colspan="2">Grand total</td><td>Rs 1750</td></tr></tfoot>
+          </table>
+          <button class="primary">Download Receipt</button>
+        </div>
+      </section>
+
+      <section id="screen12" class="screen" data-title="Admin Dashboard" data-nav="Admin">
+        <div class="dashboard-grid admin">
+          <div class="panel metric-card"><span>Revenue Today</span><strong>Rs 86,400</strong><small>18 percent above average</small></div>
+          <div class="panel metric-card"><span>Reservations</span><strong>42</strong><small>6 premium tables left</small></div>
+          <div class="panel metric-card"><span>Delivery Orders</span><strong>31</strong><small>5 waiting assignment</small></div>
+          <div class="panel chart-panel">
+            <div class="panel-head"><h2>Revenue Forecast</h2><span class="status">Next 4 years</span></div>
+            <div class="bar-chart">
+              <span style="height:46%">2026</span>
+              <span style="height:58%">2027</span>
+              <span style="height:72%">2028</span>
+              <span style="height:86%">2029</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="screen13" class="screen" data-title="Feedback and Ratings" data-nav="Feedback">
+        <div class="panel feedback">
+          <div class="panel-head">
+            <div>
+              <h2>Rate Your Experience</h2>
+              <p>Food, staff behaviour, ambience, and overall service.</p>
+            </div>
+            <span class="status">GB-RSV-0426</span>
+          </div>
+          <div class="rating-grid">
+            <label>Food<input type="range" min="1" max="5" value="5"></label>
+            <label>Staff<input type="range" min="1" max="5" value="4"></label>
+            <label>Ambience<input type="range" min="1" max="5" value="5"></label>
+            <label>Overall<input type="range" min="1" max="5" value="5"></label>
+          </div>
+          <textarea rows="5">Great food and calm ambience. Delivery option would be useful for busy evenings.</textarea>
+          <button class="primary">Submit Feedback</button>
+        </div>
+      </section>
+
+      <section id="screen14" class="screen" data-title="Admin Menu Management" data-nav="Menu Admin">
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <h2>Update Menu</h2>
+              <p>Add, edit, disable, or delete menu items.</p>
+            </div>
+            <button class="primary">Add Item</button>
+          </div>
+          <table>
+            <thead><tr><th>Item</th><th>Category</th><th>Price</th><th>Status</th><th></th></tr></thead>
+            <tbody>
+              <tr><td>Chicken momo</td><td>Food</td><td>Rs 320</td><td><span class="status live">Active</span></td><td><button>Edit</button></td></tr>
+              <tr><td>House mocktail</td><td>Beverage</td><td>Rs 240</td><td><span class="status live">Active</span></td><td><button>Edit</button></td></tr>
+              <tr><td>Seasonal soup</td><td>Food</td><td>Rs 280</td><td><span class="status">Draft</span></td><td><button>Edit</button></td></tr>
+              <tr><td>Walnut brownie</td><td>Dessert</td><td>Rs 260</td><td><span class="status live">Active</span></td><td><button>Edit</button></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="screen15" class="screen" data-title="Offers and Schemes" data-nav="Offers">
+        <div class="screen-grid two">
+          <div class="panel">
+            <h2>Post Offer</h2>
+            <label>Offer title<input value="Weekend Family Table"></label>
+            <label>Discount<select><option>15 percent</option><option>20 percent</option><option>Rs 500 flat</option></select></label>
+            <label>Validity<input type="date" value="2026-05-10"></label>
+            <textarea rows="4">Applies to reservations for 4 or more guests.</textarea>
+            <button class="primary wide">Publish Offer</button>
+          </div>
+          <div class="panel">
+            <div class="panel-head">
+              <h2>Live Schemes</h2>
+              <span class="status live">3 active</span>
+            </div>
+            <div class="offer-list">
+              <div><strong>Premium wine reserve</strong><span>Premium members</span></div>
+              <div><strong>Lunch combo</strong><span>Weekdays until 3 PM</span></div>
+              <div><strong>Delivery saver</strong><span>Free delivery over Rs 2500</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
